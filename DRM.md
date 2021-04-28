@@ -17,3 +17,10 @@ Also need to install dummy libraries.
   # assume dummy libraries are at ~/Downloads/dummylibs/
   sudo rsync -av ~/Downloads/dummylibs/*.dylib /usr/lib/
   ```
+
+## service list
+### working
+- Netflix
+- Amazon prime video (limited to SD on 10.9)
+### not working
+- HBO Max
