@@ -1,2 +1,2 @@
 ## features
-- [DRM](./DRM)
+- [DRM](DRM)
