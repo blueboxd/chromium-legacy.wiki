@@ -1,3 +1,6 @@
+# how to build?
+Steps, prerequisites, please refer to [Building](../Building)
+
 # Google Maps doesn't load images
 Google Maps bans specific OS version (currently 10.7.5).  
 Please change OS of user-agent (i.e. 10.7) from `Developer Tools` -> `Network conditions`.  
