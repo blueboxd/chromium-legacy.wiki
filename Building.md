@@ -65,7 +65,7 @@ popd
 mkdir -pv out/release
 pushd out/release
 # setup args.gn with basic parameters
-curl -OJ https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/1688a9f9bd71d90b6e83b66836cf16e3796ec6c3/args.gn
+curl -OJ https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/d93b7f8aad3e79cdf1f751cc744ab34895de3d35/args.gn
 popd
 
 # use patched clang
