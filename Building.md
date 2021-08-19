@@ -13,7 +13,7 @@ Build steps are almost the same as the [original Chromium's one](docs/mac_build_
 ### TL;DR
 
 ```bash
-curl https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/f02e2154acecd5076293e70baf27c97dcc8f6272/build.sh | bash
+curl https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/778b1cf7aef1c7679389947b2c6d69e751f1344d/build.sh | bash
 ```
 
 ### steps
