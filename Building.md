@@ -13,7 +13,7 @@ Build steps are almost the same as the [original Chromium's one](https://github.
 ### TL;DR
 
 ```bash
-curl https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/778b1cf7aef1c7679389947b2c6d69e751f1344d/build.sh | bash
+curl https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/8bf1238a75742d3ef447feaae6e317f53c49f33d/build.sh | bash
 ```
 
 ### steps
@@ -65,7 +65,7 @@ popd
 mkdir -pv out/release
 pushd out/release
 # setup args.gn with basic parameters
-curl -OJ https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/d93b7f8aad3e79cdf1f751cc744ab34895de3d35/args.gn
+curl -OJ https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/9f3a02743c9f257eb2f7dc15c73c28efa92ff70d/args.gn
 popd
 
 # use patched clang
