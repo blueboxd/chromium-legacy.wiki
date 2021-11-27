@@ -2,7 +2,7 @@ Build steps are almost the same as the [original Chromium's one](https://github.
 
 ### prerequisites
 
-- macOS 11.1 SDK
+- macOS 12.0 SDK
   - to build for 10.7, need patch for SDK: [NSArray.h](https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/97a23ba80d28005f6072053920d979be87213193/NSArray.h) and [NSDictionary.h](https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/97a23ba80d28005f6072053920d979be87213193/NSDictionary.h)
 - Xcode 12.2+
   - to build for 10.7, need [patched clang](../../../llvm-project)
