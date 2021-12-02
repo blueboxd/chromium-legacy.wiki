@@ -13,7 +13,7 @@ Manually.
 Currently, the automatic updater is not included 😔 
 
 # Crashing! Glitches!
-Please [open an issue](../../issues/new).  
+Please [open an issue](../issues/new).  
 Do not report any issue of Chromium-legacy to the Chromium development team.
 
 # How to use the DRM-ed streaming service? (Only 10.9+)  
