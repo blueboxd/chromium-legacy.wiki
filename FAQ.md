@@ -10,7 +10,7 @@ If you don't mind participating in the test, please use the latest build.
 
 # How to update?
 Manually.  
-Currently, no automatic updater is available 😔 
+Currently, automatic updater not included 😔 
 
 # Crashing! Glitches!
 Please [open an issue](../../issues/new).  
