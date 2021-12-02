@@ -6,7 +6,7 @@
 
 # Which build to use?
 For a daily driver, use [a stable build](../releases/tag/stable).  
-If you don't mind participating in the test, please use [the latest build](../releases/tag/latest).
+If you don't mind participating in the test, please use [the latest build](../releases/latest).
 
 # How to update?
 Manually.  
