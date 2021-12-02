@@ -8,6 +8,10 @@
 For a daily driver, use a stable build.  
 If you don't mind participating in the test, please use the latest build.
 
+# How to update?
+Manually.  
+Currently, no automatic updater is available 😔 
+
 # Crashing! Glitches!
 Please [open an issue](../../issues/new).  
 Do not report the issue of Chromium-legacy to the Chromium development team.
