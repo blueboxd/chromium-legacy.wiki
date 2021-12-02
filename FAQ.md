@@ -10,17 +10,17 @@ If you don't mind participating in the test, please use the latest build.
 
 # How to update?
 Manually.  
-Currently, automatic updater not included 😔 
+Currently, the automatic updater is not included 😔 
 
 # Crashing! Glitches!
 Please [open an issue](../../issues/new).  
-Do not report the issue of Chromium-legacy to the Chromium development team.
+Do not report any issue of Chromium-legacy to the Chromium development team.
 
 # How to use the DRM-ed streaming service? (Only 10.9+)  
 Need to install some files. See [DRM](../DRM) for details.
 
 # Google Maps doesn't load images
-Google Maps bans specific OS version (currently `10.7.5`).  
+Google Maps seemingly bans specific OS version (currently `10.7.5`).  
 Please change OS of user-agent (i.e. `10.7`) from `Developer Tools` -> `Network conditions`.  
 For a permanent solution, [use an extension](https://chrome.google.com/webstore/detail/user-agent-switcher-for-c/djflhoibgkdhkhhcedjiklpkjnoahfmg) to spoof UA on a specific site.
 
