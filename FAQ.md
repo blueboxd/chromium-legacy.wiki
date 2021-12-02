@@ -5,8 +5,8 @@
   - relatively old, but with fixed, non-experimental features
 
 # Which build to use?
-For a daily driver, use a stable build.  
-If you don't mind participating in the test, please use the latest build.
+For a daily driver, use [a stable build](../releases/tag/stable).  
+If you don't mind participating in the test, please use [the latest build](../releases/tag/latest).
 
 # How to update?
 Manually.  
