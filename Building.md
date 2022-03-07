@@ -89,11 +89,11 @@ to update `src`:
 ```bash
 cd chromium-project/chromium-legacy/src
 git pull
-cd thrid_party/skia
+cd third_party/skia
 git checkout origin/master -- .
 cd ../../
 gclient sync -D
-cd thrid_party/skia
+cd third_party/skia
 git fetch for-lion && git checkout for-lion && git checkout for-lion -- .
 ```
 
