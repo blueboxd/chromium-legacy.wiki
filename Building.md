@@ -112,7 +112,7 @@ In addition to the above, Wowfunhappy had to perform the following in order to b
 
 ### 1. Edit `GCDevice.h` in the MacOSX SDK
 
-In `MacOSX12.1.sdk/System/Library/Frameworks/GameController.framework/Versions/A/Headers/GCDevice.h`, replace:
+Open `MacOSX12.1.sdk/System/Library/Frameworks/GameController.framework/Versions/A/Headers/GCDevice.h`, and replace:
 
 > @property (nonatomic, **strong**) dispatch_queue_t handlerQueue API_AVAILABLE(macos(10.9), ios(7.0), tvos(7.0));
 
@@ -128,7 +128,16 @@ Add the following line to `build.args`:
 
 This is believed to be needed due to https://github.com/chromium/chromium/commit/f64f23b09bdb88b02241c538ec9c82847e549fdf. Chromium Legacy must be built with `ld`, not the new `lld`. However, ThinLTO cannot be used with `lld`.
 
-### 3. Copy `chrome-mac-main-*.profdata`.
+### 3. Pass `-stdlib-libc++` to linker and compiler.
+
+Open `build/config/compiler/BUILD.gn`, and add the following directly under ` defines += [ "_LIBCPP_HAS_NO_ALIGNED_ALLOCATION" ]`
+
+>    cflags_cc += [ "-stdlib=libc++" ]
+>    ldflags += [ "-stdlib=libc++" ]
+
+This is needed due to https://github.com/chromium/chromium/commit/672ec2f02b3a51914ed2cef995210eb482d74654
+
+### 4. Copy `chrome-mac-main-*.profdata`.
 
 Copy `chrome-mac-main-*.profdata` from
 
