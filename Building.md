@@ -103,3 +103,39 @@ to build:
 cd chromium-project/chromium-legacy/src
 ninja -C ../out/release chrome
 ```
+
+---
+
+# Potential Additional Steps
+
+In addition to the above, Wowfunhappy had to perform the following in order to build Chromium Legacy in March of 2022, in a VM running macOS 11.6.4 and Xcode 13.1.2.
+
+### 1. Edit `GCDevice.h` in the MacOSX SDK
+
+In `MacOSX12.1.sdk/System/Library/Frameworks/GameController.framework/Versions/A/Headers/GCDevice.h`, replace:
+
+> @property (nonatomic, **strong**) dispatch_queue_t handlerQueue API_AVAILABLE(macos(10.9), ios(7.0), tvos(7.0));
+
+with
+
+> @property (nonatomic, **assign**) dispatch_queue_t handlerQueue API_AVAILABLE(macos(10.9), ios(7.0), tvos(7.0));
+
+### 2. Disable `use_thin_lto`
+
+Add the following line to `build.args`:
+
+`use_thin_lto = false`
+
+This is believed to be needed due to https://github.com/chromium/chromium/commit/f64f23b09bdb88b02241c538ec9c82847e549fdf. Chromium Legacy must be built with `ld`, not the new `lld`. However, ThinLTO cannot be used with `lld`.
+
+### 3. Copy `chrome-mac-main-*.profdata`.
+
+Copy `chrome-mac-main-*.profdata` from
+
+> chromium-legacy/src/chrome/build/pgo_profiles
+
+to
+
+> chromium-legacy/src/build/config/src/chrome/build/pgo_profiles
+
+Wowfunhappy has no idea why this was necessary.
