@@ -126,7 +126,7 @@ Add the following line to `build.args`:
 
 > use_thin_lto = false
 
-This is believed to be needed due to https://github.com/chromium/chromium/commit/f64f23b09bdb88b02241c538ec9c82847e549fdf. Chromium Legacy must be built with `ld`, not the new `lld`. However, ThinLTO cannot be used with `lld`.
+This is believed to be needed due to https://github.com/chromium/chromium/commit/f64f23b09bdb88b02241c538ec9c82847e549fdf. Chromium Legacy must be built with `ld`, not the new `lld`. However, ThinLTO cannot be used without `lld`.
 
 ### 3. Pass `-stdlib-libc++` to linker and compiler.
 
