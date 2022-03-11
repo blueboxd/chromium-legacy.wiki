@@ -124,7 +124,7 @@ with
 
 Add the following line to `build.args`:
 
-`use_thin_lto = false`
+> use_thin_lto = false
 
 This is believed to be needed due to https://github.com/chromium/chromium/commit/f64f23b09bdb88b02241c538ec9c82847e549fdf. Chromium Legacy must be built with `ld`, not the new `lld`. However, ThinLTO cannot be used with `lld`.
 
@@ -133,6 +133,7 @@ This is believed to be needed due to https://github.com/chromium/chromium/commit
 Open `build/config/compiler/BUILD.gn`, and add the following directly under ` defines += [ "_LIBCPP_HAS_NO_ALIGNED_ALLOCATION" ]`
 
 >    cflags_cc += [ "-stdlib=libc++" ]
+
 >    ldflags += [ "-stdlib=libc++" ]
 
 This is needed due to https://github.com/chromium/chromium/commit/672ec2f02b3a51914ed2cef995210eb482d74654
