@@ -1,10 +1,28 @@
-Build steps are almost the same as the [original Chromium's one](https://github.com/blueboxd/chromium-legacy/blob/master.lion/docs/mac_build_instructions.md) except for compatibility patches.
+Build steps are almost the same as the [original Chromium\'s one](https://github.com/blueboxd/chromium-legacy/blob/master.lion/docs/mac_build_instructions.md) except for compatibility patches.
 
 ### prerequisites
 
-- macOS 12.0 SDK
-  - to build for 10.7, need patch for SDK: [NSArray.h](https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/97a23ba80d28005f6072053920d979be87213193/NSArray.h) and [NSDictionary.h](https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/97a23ba80d28005f6072053920d979be87213193/NSDictionary.h)
-- Xcode 12.2+
+- macOS 12.3 SDK
+  - need a patch for SDK:
+    - ``` /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/GameController.framework/Headers/GCDevice.h```
+        ```diff
+        --- GCDevice.h 	2022-02-24 00:00:00.000000000 +0900
+        +++ GCDevice.h	2022-02-24 00:00:00.000000000 +0900
+        @@ -27,7 +27,7 @@
+        @see GCControllerDirectionPad.valueChangedHandler
+        @see GCMotion.valueChangedHandler
+        */
+        -@property (nonatomic, strong) dispatch_queue_t handlerQueue API_AVAILABLE(macos(10.9), ios(7.0), tvos(7.0));
+        +@property (nonatomic, assign) dispatch_queue_t handlerQueue API_AVAILABLE(macos(10.9), ios(7.0), tvos(7.0));
+        
+        /**
+        A vendor supplied name. May be nil, and is not guaranteed to be unique. This should not be used as a key in a dictionary,
+        ```
+  - to build for 10.7, also need patches for SDK:
+    - ```/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers```
+      - [NSArray.h](https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/97a23ba80d28005f6072053920d979be87213193/NSArray.h)
+      - [NSDictionary.h](https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/97a23ba80d28005f6072053920d979be87213193/NSDictionary.h)
+- Xcode 13+
   - to build for 10.7, need [patched clang](../../../llvm-project)
 - powerful CPUs
   - about 40mins to distributed build from scratch with `Ryzen 9 5950X` + 2 x `Ryzen 9 3950X`
@@ -13,7 +31,7 @@ Build steps are almost the same as the [original Chromium's one](https://github.
 ### TL;DR
 
 ```bash
-curl https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/8bf1238a75742d3ef447feaae6e317f53c49f33d/build.sh | bash
+curl https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/30e1f42eaddfaa4c51b33c7330aa8c16099a01c4/build.sh | bash
 ```
 
 ### steps
@@ -36,29 +54,39 @@ git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git && ex
 # setup project dir
 mkdir -pv chromium-legacy && cd chromium-legacy
 # place this repo as src
-curl -OJ https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/97a23ba80d28005f6072053920d979be87213193/.gclient
+curl -OJ https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/30e1f42eaddfaa4c51b33c7330aa8c16099a01c4/.gclient
 
 # checkout sources & dependencies
 gclient sync -v --no-history
 
 # setup patched skia
 pushd src/third_party/skia
-git remote add for-lion https://github.com/blueboxd/skia.git
-git fetch for-lion && git checkout for-lion && git checkout for-lion -- .
+git remote add github https://github.com/blueboxd/skia.git
+git fetch github && git checkout for-lion && git checkout for-lion -- .
 popd
 
-# setup patch for v8
-pushd src/v8/src
-curl -OJ https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/97a23ba80d28005f6072053920d979be87213193/sp_mut.cc
-cd ../
-cat BUILD.gn | sed -e 's#"src/wasm/wasm-code-manager.h",#"src/wasm/wasm-code-manager.h",\'$'\n    "src/sp_mut.cc",#g' > BUILD.gn.tmp && mv -fv BUILD.gn.tmp BUILD.gn
+# setup patched angle
+pushd src/third_party/angle/
+git remote add github https://github.com/blueboxd/angle.git
+git fetch github && git checkout master.lion && git checkout master.lion -- .
 popd
 
-# setup patch for libANGLE
-pushd src/third_party/angle/src/libANGLE/renderer/
-curl -OJ https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/65ba4558a17eb47feb38729a87b8d8976d5bb8ad/driver_utils_mac.mm
-cd metal
-cat BUILD.gn| sed -e 's#"QuartzCore.framework",#"QuartzCore.framework",\'$'\n        "CoreServices.framework",#g'  > BUILD.gn.tmp && mv -fv BUILD.gn.tmp BUILD.gn
+# setup patched dawn
+pushd src/third_party/dawn/
+git remote add github https://github.com/blueboxd/dawn.git
+git fetch github && git checkout master.lion && git checkout master.lion -- .
+popd
+
+# setup patched swiftshader
+pushd src/third_party/swiftshader/
+git remote add github https://github.com/blueboxd/swiftshader.git
+git fetch github && git checkout master.lion && git checkout master.lion -- .
+popd
+
+# setup patched vulkan_memory_allocator
+pushd src/third_party/vulkan_memory_allocator/
+git remote add github https://github.com/blueboxd/vulkan_memory_allocator.git
+git fetch github && git checkout master.lion && git checkout master.lion -- .
 popd
 
 # setup out dir
@@ -87,65 +115,84 @@ open -R ../out/release/Chromium.app
 to update `src`:
 
 ```bash
-cd chromium-project/chromium-legacy/src
-git pull
-cd third_party/skia
-git checkout origin/master -- .
-cd ../../
+cd chromium-project
+export PATH=`pwd`/depot_tools:"$PATH"
+
+# pull origin/master.lion
+cd chromium-legacy/src
+git fetch origin && git merge --no-edit origin/master.lion
+
+# fetch & reset skia
+pushd third_party/skia
+git fetch --all
+REV=`grep "\'skia_revision\':" ../../DEPS |awk -F "\'" '{print $4}'`
+git checkout $REV
+popd
+
+# fetch & reset angle
+pushd third_party/angle
+git fetch --all
+REV=`grep "\'angle_revision\':" ../../DEPS |awk -F "\'" '{print $4}'`
+git checkout $REV
+popd 
+
+# fetch & reset dawn
+pushd third_party/dawn
+git fetch --all
+REV=`grep "\'dawn_revision\':" ../../DEPS |awk -F "\'" '{print $4}'`
+git checkout $REV
+popd
+
+# fetch & reset swiftshader
+pushd third_party/swiftshader
+git fetch --all
+REV=`grep "\'swiftshader_revision\':" ../../DEPS |awk -F "\'" '{print $4}'`
+git checkout $REV
+popd
+
+# fetch & reset vulkan_memory_allocator
+pushd third_party/vulkan_memory_allocator
+git fetch --all
+REV=`grep "VulkanMemory" ../../DEPS |awk -F "\'" '{print $8}'`
+git checkout $REV
+popd
+
+# update dependencies
 gclient sync -D
-cd third_party/skia
-git fetch for-lion && git checkout for-lion && git checkout for-lion -- .
+
+# restore skia
+pushd third_party/skia
+git checkout for-lion
+popd
+
+# restore angle
+pushd third_party/angle
+git checkout master.lion
+popd
+
+# restore dawn
+pushd third_party/dawn
+git checkout master.lion
+popd
+
+# restore swiftshader
+pushd third_party/swiftshader
+git checkout master.lion
+popd
+
+# restore vulkan_memory_allocator
+pushd third_party/vulkan_memory_allocator
+git checkout master.lion
+popd
 ```
 
 to build:
 
 ```bash
-cd chromium-project/chromium-legacy/src
+cd chromium-project
+export PATH=`pwd`/depot_tools:"$PATH"
+
+cd chromium-legacy/src
 ninja -C ../out/release chrome
 ```
 
----
-
-# Potential Additional Steps
-
-In addition to the above, Wowfunhappy had to perform the following in order to build Chromium Legacy in March of 2022, in a VM running macOS 11.6.4 and Xcode 13.1.2.
-
-### 1. Edit `GCDevice.h` in the MacOSX SDK
-
-Open `MacOSX12.1.sdk/System/Library/Frameworks/GameController.framework/Versions/A/Headers/GCDevice.h`, and replace:
-
-> @property (nonatomic, **strong**) dispatch_queue_t handlerQueue API_AVAILABLE(macos(10.9), ios(7.0), tvos(7.0));
-
-with
-
-> @property (nonatomic, **assign**) dispatch_queue_t handlerQueue API_AVAILABLE(macos(10.9), ios(7.0), tvos(7.0));
-
-### 2. Disable `use_thin_lto`
-
-Add the following line to `build.args`:
-
-> use_thin_lto = false
-
-This is believed to be needed due to https://github.com/chromium/chromium/commit/f64f23b09bdb88b02241c538ec9c82847e549fdf. Chromium Legacy must be built with `ld`, not the new `lld`. However, ThinLTO cannot be used without `lld`.
-
-### 3. Pass `-stdlib-libc++` to linker and compiler.
-
-Open `build/config/compiler/BUILD.gn`, and add the following directly under ` defines += [ "_LIBCPP_HAS_NO_ALIGNED_ALLOCATION" ]`
-
->    cflags_cc += [ "-stdlib=libc++" ]
-
->    ldflags += [ "-stdlib=libc++" ]
-
-This is needed due to https://github.com/chromium/chromium/commit/672ec2f02b3a51914ed2cef995210eb482d74654
-
-### 4. Copy `chrome-mac-main-*.profdata`.
-
-Copy `chrome-mac-main-*.profdata` from
-
-> chromium-legacy/src/chrome/build/pgo_profiles
-
-to
-
-> chromium-legacy/src/build/config/src/chrome/build/pgo_profiles
-
-Wowfunhappy has no idea why this was necessary.
