@@ -1,4 +1,4 @@
-Build steps are almost the same as the [original Chromium\'s one](https://github.com/blueboxd/chromium-legacy/blob/master.lion/docs/mac_build_instructions.md) except for compatibility patches.
+Build steps are mostly the same as the [original Chromium\'s one](https://github.com/blueboxd/chromium-legacy/blob/master.lion/docs/mac_build_instructions.md) except for compatibility patches.
 
 ### prerequisites
 
@@ -31,7 +31,7 @@ Build steps are almost the same as the [original Chromium\'s one](https://github
 ### TL;DR
 
 ```bash
-curl https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/30e1f42eaddfaa4c51b33c7330aa8c16099a01c4/build.sh | bash
+curl https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/744c2352501afb7b0ca184a788580de2149e0872/build.sh | bash
 ```
 
 ### steps
