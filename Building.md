@@ -89,6 +89,12 @@ git remote add github https://github.com/blueboxd/vulkan_memory_allocator.git
 git fetch github && git checkout master.lion && git checkout master.lion -- .
 popd
 
+# setup patched webrtc
+pushd src/third_party/webrtc/
+git remote add github https://github.com/blueboxd/webrtc.git
+git fetch github && git checkout master.lion && git checkout master.lion -- .
+popd
+
 # setup out dir
 mkdir -pv out/release
 pushd out/release
@@ -157,6 +163,13 @@ REV=`grep "VulkanMemory" ../../DEPS |awk -F "\'" '{print $8}'`
 git checkout $REV
 popd
 
+# fetch & reset webrtc
+pushd  third_party/webrtc
+git fetch --all
+REV=`grep "Var.*webrtc_git" ../../DEPS |awk -F "\'" '{print $8}'`
+git checkout $REV
+popd
+
 # update dependencies
 gclient sync -D
 
@@ -182,6 +195,11 @@ popd
 
 # restore vulkan_memory_allocator
 pushd third_party/vulkan_memory_allocator
+git checkout master.lion
+popd
+
+# restore webrtc
+pushd third_party/webrtc
 git checkout master.lion
 popd
 ```
