@@ -2,7 +2,7 @@ Build steps are mostly the same as the [original Chromium\'s one](https://github
 
 ### prerequisites
 
-- macOS 12.3 SDK
+- macOS 13.3 SDK
   - need a patch for SDK:
     - ``` /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/GameController.framework/Headers/GCDevice.h```
         ```diff
@@ -27,6 +27,8 @@ Build steps are mostly the same as the [original Chromium\'s one](https://github
 - powerful CPUs
   - about 40mins to distributed build from scratch with `Ryzen 9 5950X` + 2 x `Ryzen 9 3950X`
   - about 3-4hrs+ to build from scratch with `Core i9-9980HK`
+
+Note: Setting min build target to `10.9` instead of `10.7` may be necessary if you run into issues with visibility of certain `math.h` functions like `sincospif`. (This can also be worked around by modifying SDK to force inline and change visibility).
 
 ### TL;DR
 
