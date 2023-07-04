@@ -54,7 +54,8 @@ git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git && ex
 # setup project dir
 mkdir -pv chromium-legacy && cd chromium-legacy
 # place this repo as src
-curl -OJ https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/30e1f42eaddfaa4c51b33c7330aa8c16099a01c4/.gclient
+curl -OJL https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/9d97a2c622c206fd7bc03ec891ad89dd58be4004/.gclient
+
 
 # checkout sources & dependencies
 gclient sync -v --no-history
@@ -99,7 +100,7 @@ popd
 mkdir -pv out/release
 pushd out/release
 # setup args.gn with basic parameters
-curl -OJ https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/9f3a02743c9f257eb2f7dc15c73c28efa92ff70d/args.gn
+curl -OJL https://gist.githubusercontent.com/blueboxd/c1f355fb6fe829e98ff5453880683993/raw/9d97a2c622c206fd7bc03ec891ad89dd58be4004/args.gn
 popd
 
 # use patched clang
