@@ -1,16 +1,27 @@
-# DRM
-On 10.9+, Chromium can use DRM with [Widevine](https://www.widevine.com/) from Chrome
+# using DRM
+**NB: HIGHLY EXPERIMENTAL**  
+Chromium can partly use DRM with [Widevine](https://www.widevine.com/) from Chrome.  
 
 ## usage
+
+### WidevineCdm
 - Download [latest Chrome](https://dl.google.com/chrome/mac/stable/GGRO/googlechrome.dmg)
 - Copy `Google\ Chrome.app/Contents/Frameworks/Google\ Chrome\ Framework.framework/Libraries/WidevineCdm` to `Chromium.app/Contents/Frameworks/Chromium\ Framework.framework/Libraries`
   ```bash
   # assume Chrome is at /Volumes/Google\ Chrome
   # assume Chromium is at /Applications/Chromium.app
-  rsync -av "/Volumes/Google\ Chrome/Google\ Chrome.app/Contents/Frameworks/Google\ Chrome\ Framework.framework/Libraries/WidevineCdm" /Applications/Chromium.app/Contents/Frameworks/Chromium\ Framework.framework/Libraries/
+  rsync -av "/Volumes/Google Chrome/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Libraries/WidevineCdm" /Applications/Chromium.app/Contents/Frameworks/Chromium\ Framework.framework/Libraries/
   ```
-### on 10.9
-Also need to install dummy libraries.
+
+### on 10.7
+Need to link umbrella frameworks:
+```bash
+sudo ln -sv /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/CoreGraphics.framework /System/Library/Frameworks/
+sudo ln -sv /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/CoreText.framework /System/Library/Frameworks/
+```
+
+### on 10.7 - 10.9
+Need to install dummy `pmenergy/pmsample` libraries.
 - Download [dummy libraries](https://github.com/blueboxd/chromium-legacy/files/6339324/dummylibs.zip)
 - Copy libraries to `/usr/lib`
   ```bash
@@ -18,9 +29,26 @@ Also need to install dummy libraries.
   sudo rsync -av ~/Downloads/dummylibs/*.dylib /usr/lib/
   ```
 
+### on 10.7 - 10.11
+Need to install support libraries.
+- Download [support libraries](https://github.com/blueboxd/chromium-legacy/releases/download/stable/supportlibs.zip)
+- Copy support libraries to `Chromium Framework.framework/Libraries`
+  ```bash
+  # assume Chromium is at /Applications/Chromium.app
+  # assume support libraries are at ~/Downloads/supportlibs/
+  rsync -av ~/Downloads/supportlibs/*.dylib /Applications/Chromium.app/Contents/Frameworks/Chromium\ Framework.framework/Libraries/
+  ```
+
+### on 10.10
+Need to unsign `libwidevinecdm.dylib` due to lack of sha1 `CandidateCDHash`
+```bash
+# assume Chromium is at /Applications/Chromium.app
+codesign -fs - /Applications/Chromium.app/Contents/Frameworks/Chromium\ Framework.framework/Libraries/WidevineCdm/_platform_specific/mac_x64/libwidevinecdm.dylib
+```
+
 ## service list
 ### working
-- Netflix
-- Amazon prime video (limited to SD on 10.9)
+- Amazon prime video 
+  - limited to SD for Chromium, not by OS limitation?
 ### not working
 - HBO Max
