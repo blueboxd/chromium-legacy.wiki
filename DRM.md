@@ -31,7 +31,7 @@ Need to install dummy `pmenergy/pmsample` libraries.
 
 ### on 10.7 - 10.11
 Need to install support libraries.
-- Download [support libraries](https://github.com/blueboxd/chromium-legacy/releases/download/stable/supportlibs.zip)
+- Download [support libraries](https://github.com/blueboxd/chromium-legacy/releases/download/116.0.5845.140.1-stable.lion/supportlibs.zip)
 - Copy support libraries to `Chromium Framework.framework/Libraries`
   ```bash
   # assume Chromium is at /Applications/Chromium.app
