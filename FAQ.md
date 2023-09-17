@@ -17,7 +17,7 @@ Please [open an issue](../issues/new).
 Do not report any issue of Chromium-legacy to the Chromium development team.
 
 # How to use the DRM-ed streaming service? (Only 10.9+)  
-Need to install some files. See [DRM](../DRM) for details.
+Need to install some files. See [DRM](../wiki/DRM) for details.
 
 # Google Maps doesn't load images
 Google Maps seemingly bans specific OS version (currently `10.7.5`).  
@@ -25,7 +25,7 @@ Please change OS of user-agent (i.e. `10.7`) from `Developer Tools` -> `Network 
 For a permanent solution, [use an extension](https://chrome.google.com/webstore/detail/user-agent-switcher-for-c/djflhoibgkdhkhhcedjiklpkjnoahfmg) to spoof UA on a specific site.
 
 # how to build from source?
-Steps, prerequisites, please refer to [Building](../Building).
+Steps, prerequisites, please refer to [Building](../wiki/Building).
 
 # Why 'legacy'?
 Chromium *(for)* legacy *(macOS)*...  
