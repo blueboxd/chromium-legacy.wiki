@@ -10,8 +10,9 @@ Chromium can partly use DRM with [Widevine](https://www.widevine.com/) from Chro
   ```bash
   # assume Chrome is at /Volumes/Google\ Chrome
   # assume Chromium is at /Applications/Chromium.app
-  rsync -av "/Volumes/Google Chrome/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Libraries/WidevineCdm" /Applications/Chromium.app/Contents/Frameworks/Chromium\ Framework.framework/Libraries/
+  rsync -av "/Volumes/Google Chrome/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/98.0.4758.102/Libraries/WidevineCdm" /Applications/Chromium.app/Contents/Frameworks/Chromium\ Framework.framework/Libraries/
   ```
+You may need to adapt the version number `98.0.4758.102` as it will be different for the next Chrome release.
 
 ### on 10.7
 Need to link umbrella frameworks:
