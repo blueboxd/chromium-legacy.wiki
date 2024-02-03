@@ -5,7 +5,7 @@ Chromium can partly use DRM with [Widevine](https://www.widevine.com/) from Chro
 ## usage
 
 ### WidevineCdm
-- Download [latest Chrome](https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg)
+- Download [latest Chrome](https://dl.google.com/chrome/mac/stable/GGRO/googlechrome.dmg)
 - Copy `Google\ Chrome/Google\ Chrome.app/Contents/Frameworks/Google\ Chrome\ Framework.framework/Libraries/WidevineCdm` to `Chromium.app/Contents/Frameworks/Chromium\ Framework.framework/Libraries`
   ```bash
   # assume Chrome is at /Volumes/Google\ Chrome
